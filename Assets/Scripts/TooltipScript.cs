@@ -4,21 +4,15 @@ using TMPro;
 
 public class TooltipScript : MonoBehaviour
 {
-    //on player collision of certain class of colliders
-    // get child of the collider they hit
-    // show that text
-    // float that text
-    
+    public float speed;
+    public float height;
+    private Vector3 startPos;
+    private TextMeshPro tooltip;
 
 void OnTriggerEnter2D(Collider2D collider)
 {
     tooltip = collider.GetComponentInChildren<TextMeshPro>(true);
-
-    if (tooltip == null)
-    {
-        return;
-    }
-
+    Debug.Log("Collided with box");
     tooltip.gameObject.SetActive(true);
     startPos = tooltip.transform.localPosition;
 }

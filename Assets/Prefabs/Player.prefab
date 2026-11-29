@@ -258,6 +258,7 @@ GameObject:
   - component: {fileID: 8157391384581376940}
   - component: {fileID: 1523326707535037474}
   - component: {fileID: 1810157756010074887}
+  - component: {fileID: 4983071522602495113}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -434,3 +435,17 @@ MonoBehaviour:
   lookAheadDistance: 3
   cameraSmoothSpeed: 1
   baseOffset: {x: 0, y: 1.03}
+--- !u!114 &4983071522602495113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9118887041477551658}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d7abc92829e7f74ba1cbe89ec71f5bc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::TooltipScript
+  speed: 2
+  height: 0.1
