@@ -119,6 +119,37 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &483688
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 483689}
+  m_Layer: 0
+  m_Name: GameObject (4)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &483689
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 483688}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -8.2, y: -0.63, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1535309480}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &38998107
 GameObject:
   m_ObjectHideFlags: 0
@@ -242,6 +273,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StairGoUpInteract
   target: {fileID: 228847949}
+  santa: {fileID: 348106188}
+  santaTarget: {fileID: 483688}
 --- !u!1 &134512415
 GameObject:
   m_ObjectHideFlags: 0
@@ -780,10 +813,10 @@ BoxCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 183
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -870,11 +903,12 @@ Transform:
   m_GameObject: {fileID: 348106188}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 3.99, y: -14.13, z: 0}
+  m_LocalPosition: {x: 15.75, y: -13.94, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1330773966}
+  - {fileID: 1155197525}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &348106191
@@ -892,8 +926,8 @@ Rigidbody2D:
   m_Mass: 1
   m_LinearDamping: 0
   m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
+  m_GravityScale: 4
+  m_Material: {fileID: 6200000, guid: 0621f875dd30c9332aee2d94d73e40d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -914,7 +948,7 @@ BoxCollider2D:
   m_Enabled: 1
   serializedVersion: 3
   m_Density: 1
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 0621f875dd30c9332aee2d94d73e40d7, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -938,7 +972,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.13779283}
+  m_Offset: {x: 0, y: -0.113066435}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -948,30 +982,22 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 2.2237678}
+  m_Size: {x: 1, y: 2.174315}
   m_EdgeRadius: 0
---- !u!95 &348106193
-Animator:
-  serializedVersion: 7
+--- !u!114 &348106193
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 348106188}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: c1e65b6aceb1cf9a88d33b6a89ed788e, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00dcbfeae5ab9de6c8e8ab9e013a3824, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SantaMovement
+  speed: 1.5
+  sr: {fileID: 1330773967}
 --- !u!1 &427748208
 GameObject:
   m_ObjectHideFlags: 0
@@ -1253,7 +1279,21 @@ MonoBehaviour:
     rgba: 4294967295
   m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
-  m_colorMode: 3
+  m_colorMode: 3using UnityEngine;
+
+// public class TooltipScript
+// {
+//     //on player collision of certain class of colliders
+//     // get child of the collider they hit
+//     // show that text
+//     // float that text
+    
+
+//     void OnTriggerEnter2D(Collider2D collider){
+//         TextMeshPro getText = collider.GetChild(0).textMeshPro;
+//     }
+// }
+
   m_fontColorGradient:
     topLeft: {r: 1, g: 1, b: 1, a: 1}
     topRight: {r: 1, g: 1, b: 1, a: 1}
@@ -1686,7 +1726,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.061863016, y: -0.21160519, z: -10}
+  m_LocalPosition: {x: 0.12, y: 0.35, z: -10}
   m_LocalScale: {x: 0.87624663, y: 0.78839487, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2959,7 +2999,7 @@ Transform:
   m_GameObject: {fileID: 1106384361}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.03, y: 0.01, z: 0}
+  m_LocalPosition: {x: 0.24, y: 0.19, z: 0}
   m_LocalScale: {x: 0.87624663, y: 0.78839487, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3258,6 +3298,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StairGoUpInteract
   target: {fileID: 1305252370}
+  santa: {fileID: 348106188}
+  santaTarget: {fileID: 483688}
 --- !u!61 &1140658875
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4060,6 +4102,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1330773966}
   - component: {fileID: 1330773967}
+  - component: {fileID: 1330773968}
   m_Layer: 0
   m_Name: Capsule
   m_TagString: Untagged
@@ -4129,7 +4172,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 3
   m_MaskInteraction: 0
   m_Sprite: {fileID: 6595778959212114811, guid: aeb986965eff02e27bd3043469808264, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -4678,6 +4721,37 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+--- !u!1 &1465121671
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1465121672}
+  m_Layer: 0
+  m_Name: GameObject (6)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1465121672
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1465121671}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -7.16, y: 4.4, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1535309480}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1535309479
 GameObject:
   m_ObjectHideFlags: 0
@@ -4711,6 +4785,9 @@ Transform:
   - {fileID: 228847950}
   - {fileID: 1305252371}
   - {fileID: 149185530}
+  - {fileID: 483689}
+  - {fileID: 1700494547}
+  - {fileID: 1465121672}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1577636358
@@ -5902,6 +5979,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StairGoUpInteract
   target: {fileID: 149185529}
+  santa: {fileID: 348106188}
+  santaTarget: {fileID: 1700494546}
 --- !u!61 &1787318780
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -6596,7 +6675,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -9095717837082945937, guid: 207ee8102dd4143d288186ef0be518ee, type: 3}
+  m_Sprite: {fileID: 7396524165849677965, guid: fa39137e422ee949b914cc1367121c36, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -6616,7 +6695,7 @@ Transform:
   m_GameObject: {fileID: 2015570233}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.394, y: -14.8479, z: 0}
+  m_LocalPosition: {x: -0.41, y: -14.71, z: 0}
   m_LocalScale: {x: 0.6909596, y: 0.58640033, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6658,17 +6737,17 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.02288872}
+  m_Offset: {x: -0.10103673, y: 0.12027848}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 2}
+    oldSize: {x: 2, y: 3.19}
     newSize: {x: 1, y: 2}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1, y: 1.9542226}
+  m_Size: {x: 1.8833615, y: 3.361622}
   m_EdgeRadius: 0
 --- !u!114 &2015570238
 MonoBehaviour:
@@ -6689,6 +6768,7 @@ MonoBehaviour:
   lookAheadDistance: 3
   cameraSmoothSpeed: 1
   baseOffset: {x: 0, y: 2}
+  sprite: {fileID: 2015570235}
 --- !u!114 &2015570239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6704,6 +6784,7 @@ MonoBehaviour:
   hasKey: 0
   hasCarrot: 0
   hasGifts: 0
+  isHiding: 0
 --- !u!114 &2015570240
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7272,6 +7353,7 @@ SceneRoots:
   - {fileID: 341611230}
   - {fileID: 2017699914}
   - {fileID: 842989141}
+  - {fileID: 498882003}
   - {fileID: 171751326}
   - {fileID: 1158136882}
   - {fileID: 1390446306}
