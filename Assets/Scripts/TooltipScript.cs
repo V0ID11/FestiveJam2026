@@ -1,14 +1,29 @@
-// using UnityEngine;
+using UnityEngine;
+using TMPro;
 
-// public class TooltipScript
-// {
-//     //on player collision of certain class of colliders
-//     // get child of the collider they hit
-//     // show that text
-//     // float that text
-    
 
-//     void OnTriggerEnter2D(Collider2D collider){
-//         TextMeshPro getText = collider.GetChild(0).textMeshPro;
-//     }
-// }
+public class TooltipScript : MonoBehaviour
+{
+    public float speed;
+    public float height;
+    private Vector3 startPos;
+    private TextMeshPro tooltip;
+
+void OnTriggerEnter2D(Collider2D collider)
+{
+    tooltip = collider.GetComponentInChildren<TextMeshPro>(true);
+    Debug.Log("Collided with box");
+    tooltip.gameObject.SetActive(true);
+    startPos = tooltip.transform.localPosition;
+}
+
+void Update()
+{
+    if (tooltip != null)
+    {
+        float distance = Mathf.Sin(Time.time * speed) * height;
+        tooltip.transform.localPosition = startPos + Vector3.up * distance;
+    }
+}
+
+}
