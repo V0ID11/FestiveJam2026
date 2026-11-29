@@ -13,7 +13,7 @@ public class LadderInteractable : Interactable
     public override void UseAction(GameObject player){
         Debug.Log("action");
         rb = collided.GetComponent<Rigidbody2D>();
-        Inventory inv = collided.GetComponent<Inventory>();
+        Inventory inv = player.GetComponent<Inventory>();
         if (inv.hasKey){goUp = true;}
         
     }

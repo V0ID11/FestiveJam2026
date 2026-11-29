@@ -41,6 +41,10 @@ public class WardrobeInteractable : Interactable
         {
             movement.enabled = false;
         }
+        if (player.TryGetComponent(out Inventory inv))
+        {
+            inv.isHiding = true;
+        }
 
         foreach (var renderer in player.GetComponentsInChildren<SpriteRenderer>())
         {
@@ -60,6 +64,10 @@ public class WardrobeInteractable : Interactable
         if (player.TryGetComponent(out PlayerMovement movement))
         {
             movement.enabled = true;
+        }
+        if (player.TryGetComponent(out Inventory inv))
+        {
+            inv.isHiding = false;
         }
 
         foreach (var renderer in player.GetComponentsInChildren<SpriteRenderer>())

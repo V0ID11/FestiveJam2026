@@ -26,7 +26,8 @@ public class PlayerMovement : MonoBehaviour
     Interactable currentInteractable;
     bool jumpRequested;
     bool interactRequested;
-    // test comment
+    public SpriteRenderer sprite;
+    bool CurrentDirection = true;
 
     void Start()
     {
@@ -82,6 +83,11 @@ public class PlayerMovement : MonoBehaviour
         if (Mathf.Abs(rb.linearVelocity.x) > 0.1f)
         {
             lastMoveDirection = Mathf.Sign(rb.linearVelocity.x);
+            if (lastMoveDirection > 0){
+                sprite.flipX = false;
+            } else {
+                sprite.flipX = true;
+            }
         }
     }
 
