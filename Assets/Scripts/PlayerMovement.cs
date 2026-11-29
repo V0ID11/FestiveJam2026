@@ -26,6 +26,7 @@ public class PlayerMovement : MonoBehaviour
     Interactable currentInteractable;
     bool jumpRequested;
     bool interactRequested;
+    // test comment
 
     void Start()
     {
